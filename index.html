@@ -2686,6 +2686,92 @@ tbody tr.selected { background: rgba(37,99,235,0.06); }
   }
 }
 
+
+/* ===== 炫酷UI改造：深空黑 + 电光青 / NVIDIA绿 ===== */
+:root{
+ --bg:#04070d; --bg-gradient:radial-gradient(1100px 520px at 85% -10%,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(118,185,0,.14),transparent 55%),linear-gradient(180deg,#04070d,#070d18 45%,#04070d);
+ --surface:rgba(13,22,38,.86); --surface-glass:rgba(10,18,32,.78); --surface-hover:rgba(20,34,56,.95); --surface-active:#12233d;
+ --text:#eaf6ff; --text2:#9fb8cc; --text3:#5f7d94;
+ --accent:#00e5ff; --accent-hover:#5ff2ff; --accent-subtle:rgba(0,229,255,.10); --accent-ring:rgba(0,229,255,.35);
+ --success:#76b900; --nvidia:#76b900; --nvidia-subtle:rgba(118,185,0,.16); --china:#ff4d5e; --china-subtle:rgba(255,77,94,.14);
+ --amd:#ff8a00; --amd-subtle:rgba(255,138,0,.14); --intel:#7c8cff; --intel-subtle:rgba(124,140,255,.16); --other:#c084fc; --other-subtle:rgba(192,132,252,.14);
+ --border:rgba(0,229,255,.16); --hairline:rgba(148,210,255,.08); --hairline-strong:rgba(148,210,255,.18); --hairline-cool:rgba(148,210,255,.06); --hairline-cool-3:rgba(148,210,255,.12);
+ --shadow-sm:0 2px 10px rgba(0,0,0,.45); --shadow-md:0 6px 22px rgba(0,0,0,.5); --shadow-lg:0 14px 40px rgba(0,0,0,.55); --shadow-xl:0 24px 60px rgba(0,0,0,.6);
+ --shadow-glow-blue:0 0 24px rgba(0,229,255,.22); --sticky-shadow:0 1px 0 rgba(0,229,255,.18),0 10px 30px rgba(0,0,0,.5);
+}
+body{background:var(--bg-gradient);background-attachment:fixed}
+::selection{background:rgba(0,229,255,.3);color:#fff}
+.navbar{background:rgba(4,10,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,229,255,.22);box-shadow:0 0 28px rgba(0,229,255,.10)}
+.brand{letter-spacing:.04em;text-shadow:0 0 16px rgba(0,229,255,.45)}
+.brand-icon{background:linear-gradient(135deg,#00e5ff,#76b900);color:#031018;box-shadow:0 0 18px rgba(0,229,255,.55)}
+.search-wrap input,.field-input,.field-select,.field-textarea{background:rgba(6,14,26,.9)!important;color:var(--text)!important;border:1px solid rgba(0,229,255,.28)!important}
+.search-wrap input:focus{box-shadow:0 0 0 3px rgba(0,229,255,.18),0 0 18px rgba(0,229,255,.25);outline:none}
+.btn-outline{background:rgba(10,22,40,.75);color:var(--text);border:1px solid rgba(0,229,255,.3)}
+.btn-outline:hover{border-color:var(--accent);box-shadow:0 0 14px rgba(0,229,255,.3);color:#fff}
+.btn-primary{background:linear-gradient(90deg,#00c2ff,#76b900);color:#02141c;border:none;font-weight:700;box-shadow:0 0 18px rgba(0,229,255,.35)}
+.sidebar,.table-wrap,.modal,.dropdown-menu,.col-filter-dropdown,.power-type-dropdown{background:rgba(8,16,30,.92)!important;border:1px solid rgba(0,229,255,.16);box-shadow:var(--shadow-lg)}
+table th{background:rgba(10,24,44,.96)!important;color:#bfeaff!important;border-bottom:1px solid rgba(0,229,255,.3)!important}
+table td{border-bottom:1px solid rgba(148,210,255,.07)!important;color:var(--text)}
+tbody tr{transition:background .15s,box-shadow .15s}
+tbody tr:hover{background:rgba(0,229,255,.06)!important;box-shadow:inset 3px 0 0 var(--accent)}
+tbody tr.selected{background:rgba(118,185,0,.10)!important;box-shadow:inset 3px 0 0 var(--nvidia)}
+.gpu-name{color:#fff;font-weight:700}
+.cmp-bar{background:rgba(6,16,30,.9);border-bottom:1px solid rgba(118,185,0,.35);backdrop-filter:blur(10px)}
+.mobile-tabs{background:rgba(4,10,20,.94)!important;border-top:1px solid rgba(0,229,255,.25)}
+.setup-banner{background:rgba(60,40,0,.55);color:#ffd27a}
+.result-count{color:var(--text3)!important}
+/* Hero */
+.hero{position:relative;overflow:hidden;margin:14px 16px 4px;padding:30px 30px 22px;border-radius:20px;border:1px solid rgba(0,229,255,.28);
+ background:linear-gradient(120deg,rgba(0,229,255,.10),rgba(4,10,20,.35) 45%,rgba(118,185,0,.12)),rgba(6,14,26,.78);
+ box-shadow:0 0 44px rgba(0,229,255,.14),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,229,255,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(0,229,255,.04) 0 1px,transparent 1px 56px);pointer-events:none}
+.hero-band{position:absolute;left:-20%;right:-20%;bottom:34px;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#76b900,transparent);filter:blur(.4px);animation:bandMove 5s linear infinite;opacity:.85}
+@keyframes bandMove{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.hero h1{position:relative;font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:.02em;color:#fff;text-shadow:0 0 26px rgba(0,229,255,.5)}
+.hero h1 .grad{background:linear-gradient(90deg,#00e5ff,#76b900);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;color:var(--text2);margin-top:8px;font-size:15px}
+.hero-stats{position:relative;display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero-stat{min-width:132px;flex:1;padding:14px 16px;border-radius:14px;background:rgba(4,12,24,.72);border:1px solid rgba(0,229,255,.24);box-shadow:inset 0 0 22px rgba(0,229,255,.06)}
+.hero-stat b{display:block;font-size:26px;color:#fff;text-shadow:0 0 14px rgba(0,229,255,.65);font-family:var(--font-mono)}
+.hero-stat span{font-size:12px;color:var(--text3)}
+.hero-tools{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.hero-search{flex:1;min-width:220px;padding:11px 16px;border-radius:999px;background:rgba(3,10,20,.9);border:1px solid rgba(0,229,255,.4);color:#fff;font-size:14px}
+.hero-search:focus{outline:none;box-shadow:0 0 0 3px rgba(0,229,255,.2),0 0 22px rgba(0,229,255,.3)}
+.capsule{padding:8px 16px;border-radius:999px;border:1px solid rgba(148,210,255,.35);background:rgba(10,22,40,.8);color:var(--text2);cursor:pointer;font-size:13px;transition:.18s}
+.capsule:hover{color:#fff;border-color:var(--accent);box-shadow:0 0 14px rgba(0,229,255,.3)}
+.capsule.active{background:linear-gradient(90deg,#00c2ff,#76b900);color:#02141c;font-weight:700;border-color:transparent;box-shadow:0 0 18px rgba(0,229,255,.45)}
+.capsule.sort.active{background:linear-gradient(90deg,#76b900,#00e5ff)}
+.hero-tools .sep{width:1px;height:22px;background:rgba(148,210,255,.3)}
+/* Cards */
+.gpu-card,.server-card{background:linear-gradient(160deg,rgba(16,30,52,.95),rgba(6,13,25,.95))!important;border:1px solid rgba(0,229,255,.22)!important;border-radius:16px!important;transition:transform .22s var(--ease-out),box-shadow .22s,border-color .22s;will-change:transform}
+.gpu-card:hover,.server-card:hover{transform:perspective(700px) rotateX(2deg) rotateY(-2deg) translateY(-4px);border-color:rgba(0,229,255,.65)!important;box-shadow:0 18px 38px rgba(0,0,0,.6),0 0 26px rgba(0,229,255,.28)}
+.gpu-card.vendor-nvidia{border-color:rgba(118,185,0,.5)!important;box-shadow:0 0 16px rgba(118,185,0,.14)}
+.gpu-card.vendor-china{border-color:rgba(255,77,94,.45)!important;box-shadow:0 0 16px rgba(255,77,94,.12)}
+.gpu-card.vendor-amd{border-color:rgba(255,138,0,.45)!important}
+.gpu-card.vendor-intel{border-color:rgba(124,140,255,.45)!important}
+.power-bar{height:8px;border-radius:99px;background:rgba(148,210,255,.14);overflow:hidden;margin:10px 0 4px}
+.power-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00e5ff,#76b900);box-shadow:0 0 12px rgba(0,229,255,.7);animation:barGrow 1s var(--ease-out)}
+@keyframes barGrow{from{width:0}}
+.power-bar-label{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+/* Compare viz */
+.cmp-panel{background:rgba(8,16,30,.94)!important;border:1px solid rgba(0,229,255,.25);border-radius:16px;box-shadow:0 0 34px rgba(0,229,255,.12)}
+.cmp-cell{border-color:rgba(148,210,255,.1)!important;color:var(--text)}
+.cmp-cell.header{background:rgba(10,24,44,.9)!important;color:#bfeaff}
+.cmp-cell.best{background:rgba(118,185,0,.16)!important;color:#d8ffb0;font-weight:700}
+.cmp-viz{display:flex;gap:22px;flex-wrap:wrap;padding:18px;border-bottom:1px solid rgba(0,229,255,.16)}
+.radar-wrap{flex:0 0 300px;text-align:center}
+.radar-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--text2);margin-top:6px}
+.race-wrap{flex:1;min-width:280px}
+.race-title{font-size:13px;color:#bfeaff;font-weight:700;margin:12px 0 6px}
+.race-title:first-child{margin-top:0}
+.race-row{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:12px}
+.race-name{flex:0 0 118px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.race-track{flex:1;height:14px;border-radius:99px;background:rgba(148,210,255,.12);overflow:hidden}
+.race-fill{height:100%;border-radius:99px;animation:barGrow 1.1s var(--ease-out)}
+.race-val{flex:0 0 128px;font-family:var(--font-mono);color:var(--text);font-size:11px}
+.crown{color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,.8)}
+@media(max-width:768px){.hero{margin:10px;padding:22px 18px 18px}.hero-stat{min-width:calc(50% - 6px)}.radar-wrap{flex:1 1 100%}.race-name{flex-basis:86px}.race-val{flex-basis:104px}}
+@media(prefers-reduced-motion:reduce){.hero-band,.power-bar i,.race-fill{animation:none}}
 </style>
 </head>
 <body>
@@ -2767,6 +2853,29 @@ tbody tr.selected { background: rgba(37,99,235,0.06); }
     <span class="live-badge" id="gpu-count"><span class="live-dot"></span><span id="gpu-count-text">...</span></span>
   </div>
 </nav>
+<section class="hero" id="hero">
+  <div class="hero-band"></div>
+  <h1>数据中心 <span class="grad">GPU 算力</span> 对比系统</h1>
+  <p>芯片 · 服务器 · 超节点 —— 算力、显存、带宽、互联、功耗，一屏看清谁更强。</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><b id="hero-total">—</b><span>收录条目</span></div>
+    <div class="hero-stat"><b id="hero-chips">—</b><span>GPU 芯片</span></div>
+    <div class="hero-stat"><b id="hero-maxpower">—</b><span id="hero-maxpower-name">最高 FP16 算力</span></div>
+    <div class="hero-stat"><b id="hero-vendors">—</b><span>厂商覆盖</span></div>
+  </div>
+  <div class="hero-tools">
+    <input class="hero-search" id="hero-search" type="text" placeholder="搜索型号 / 架构 / 厂商，如 H100、昇腾、Blackwell">
+    <button class="capsule vendor-cap active" data-vendor="">全部</button>
+    <button class="capsule vendor-cap" data-vendor="nvidia">NVIDIA</button>
+    <button class="capsule vendor-cap" data-vendor="china">国产</button>
+    <button class="capsule vendor-cap" data-vendor="amd">AMD</button>
+    <button class="capsule vendor-cap" data-vendor="intel">Intel</button>
+    <span class="sep"></span>
+    <button class="capsule sort" data-sortkey="power">算力 ↓</button>
+    <button class="capsule sort" data-sortkey="vram">显存 ↓</button>
+    <button class="capsule sort" data-sortkey="tdp">TDP ↑</button>
+  </div>
+</section>
 
 <!-- Comparison Bar -->
 <div class="cmp-bar" id="cmp-bar">
@@ -3526,6 +3635,9 @@ const UI = (() => {
       }
     });
 
+    if (window.__gpuVendorFilter) {
+      data = data.filter(function (g) { return g.category === window.__gpuVendorFilter; });
+    }
     if (q) {
       data = data.filter(function (g) {
         return g.name.toLowerCase().indexOf(q) > -1
@@ -3634,10 +3746,13 @@ const UI = (() => {
       grid.innerHTML = '<div class="empty-state"><div class="empty-icon">—</div>未找到匹配的 GPU</div>';
       return;
     }
+    const maxPower = Math.max.apply(null, data.map(function (g) { return parseGpuPower(g.fp16, 'FP16'); }).concat([1]));
     grid.innerHTML = data.map(function (g) {
       const vendorTag = getVendorTag(g);
       const inCmp = compareSet.has(g.id);
-      return `<div class="gpu-card" data-action="show-detail" data-id="${g.id}">`
+      const pw = parseGpuPower(g.fp16, 'FP16');
+      const pwPct = pw > 0 ? Math.max(3, Math.round(pw / maxPower * 100)) : 0;
+      return `<div class="gpu-card vendor-${g.category || 'other'}" data-action="show-detail" data-id="${g.id}">`
         + `<div class="card-header"><span class="card-name">${escapeHtml(g.name)}</span>${vendorTag}<span style="margin-left:auto;color:var(--text2);font-size:12px;">${escapeHtml(g.year || '—')}</span></div>`
         + `<div class="card-meta">`
         + `<span><strong>架构</strong> ${escapeHtml(g.arch)}</span>`
@@ -3649,6 +3764,7 @@ const UI = (() => {
         + `<span><strong>GPU数</strong> ${escapeHtml(g.gpu_count || '—')}</span>`
         + `<span><strong>机架</strong> ${escapeHtml(g.chassis || '—')}</span>`
         + `</div>`
+        + (pw > 0 ? `<div class="power-bar"><i style="width:${pwPct}%"></i></div><div class="power-bar-label">FP16 ${formatPerf(pw)}</div>` : '')
         + `<div class="card-actions">`
         + `<button class="btn btn-outline btn-sm" data-action="show-detail" data-id="${g.id}">${icon('ic-detail', 'icon-sm')} 详情</button>`
         + `<button class="btn btn-sm ${inCmp ? 'btn-primary' : 'btn-outline'}" data-action="toggle-compare" data-id="${g.id}">${inCmp ? '已对比 −' : icon('ic-plus', 'icon-sm') + ' 对比'}</button>`
@@ -4468,6 +4584,55 @@ const UI = (() => {
 
     let html = '<div class="cmp-panel"><div class="cmp-panel-header"><h3>' + icon('ic-compare', 'icon-md') + ' ' + title + '</h3><span style="font-size:12px;color:var(--text3);">' + items.length + ' 项</span></div>';
 
+    if (dominantClass === 'GPU' || dominantClass === 'mixed') {
+      const COLORS = ['#00e5ff', '#76b900', '#ff8a00', '#ff4d5e', '#c084fc'];
+      function num(re, str, mul) { const m = String(str || '').match(re); return m ? parseFloat(m[1]) * (mul || 1) : 0; }
+      const metrics = [
+        { label: '算力', unit: '', get: function (g) { return parseGpuPower(g.fp16, powerType); }, fmt: function (v) { return formatPerf(v); } },
+        { label: '显存', unit: 'GB', get: function (g) { return parseFloat(g.vram) || 0; }, fmt: function (v) { return v + ' GB'; } },
+        { label: '带宽', unit: 'GB/s', get: function (g) { return parseBandwidthGB(g.bandwidth); }, fmt: function (v) { return v >= 1000 ? (v / 1000) + ' TB/s' : v + ' GB/s'; } },
+        { label: '能效', unit: 'T/W', get: function (g) { const t = parseTdpWatts(g.tdp); return t > 0 ? parseGpuPower(g.fp16, powerType) / t : 0; }, fmt: function (v) { return v.toFixed(2) + ' T/W'; } },
+        { label: '互联', unit: 'GB/s', get: function (g) { return num(/([\d.]+)\s*GB\/s/i, g.interconnect); }, fmt: function (v) { return v + ' GB/s'; } }
+      ];
+      const vals = metrics.map(function (m) { return items.map(m.get); });
+      const maxes = vals.map(function (arr) { return Math.max.apply(null, arr.concat([0.0001])); });
+      // Radar SVG
+      const cx = 140, cy = 128, R = 92;
+      function pt(i, r) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }
+      let radar = '<svg viewBox="0 0 280 256" width="280" height="256" role="img" aria-label="五维雷达图">';
+      [0.25, 0.5, 0.75, 1].forEach(function (f) {
+        radar += '<polygon points="' + metrics.map(function (_, i) { return pt(i, R * f); }).join(' ') + '" fill="none" stroke="rgba(148,210,255,.18)"/>';
+      });
+      metrics.forEach(function (m, i) {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+        const lx = cx + (R + 20) * Math.cos(a), ly = cy + (R + 16) * Math.sin(a);
+        radar += '<line x1="' + cx + '" y1="' + cy + '" x2="' + pt(i, R).split(',')[0] + '" y2="' + pt(i, R).split(',')[1] + '" stroke="rgba(148,210,255,.18)"/>';
+        radar += '<text x="' + lx + '" y="' + ly + '" fill="#9fb8cc" font-size="12" text-anchor="middle">' + m.label + '</text>';
+      });
+      items.forEach(function (it, j) {
+        const pts = metrics.map(function (_, i) { return pt(i, R * Math.min(1, vals[i][j] / maxes[i])); }).join(' ');
+        radar += '<polygon points="' + pts + '" fill="' + COLORS[j % 5] + '33" stroke="' + COLORS[j % 5] + '" stroke-width="2"/>';
+      });
+      radar += '</svg>';
+      let legend = items.map(function (it, j) { return '<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + COLORS[j % 5] + ';margin-right:5px"></i>' + escapeHtml(it.name) + '</span>'; }).join('');
+      // Race bars
+      let race = '';
+      metrics.forEach(function (m, i) {
+        const best = Math.max.apply(null, vals[i]);
+        race += '<div class="race-title">' + m.label + '</div>';
+        items.forEach(function (it, j) {
+          const v = vals[i][j];
+          const pct = best > 0 ? Math.max(2, Math.round(v / best * 100)) : 0;
+          const gap = best > 0 && v < best ? ' · 差 ' + Math.round((1 - v / best) * 100) + '%' : '';
+          const crown = v === best && best > 0 ? ' <span class="crown">♛</span>' : '';
+          race += '<div class="race-row"><span class="race-name">' + escapeHtml(it.name) + crown + '</span>'
+            + '<span class="race-track"><span class="race-fill" style="display:block;width:' + pct + '%;background:linear-gradient(90deg,' + COLORS[j % 5] + '88,' + COLORS[j % 5] + ');box-shadow:0 0 12px ' + COLORS[j % 5] + '"></span></span>'
+            + '<span class="race-val">' + (v > 0 ? m.fmt(v) + gap : '—') + '</span></div>';
+        });
+      });
+      html += '<div class="cmp-viz"><div class="radar-wrap">' + radar + '<div class="radar-legend">' + legend + '</div></div><div class="race-wrap">' + race + '</div></div>';
+    }
+
     html += '<div class="cmp-grid"><div class="cmp-row" style="grid-template-columns:140px repeat(' + items.length + ', 1fr);"><div class="cmp-cell header">参数</div>';
     items.forEach(function (it) { html += '<div class="cmp-cell header" style="font-size:13px;color:var(--text);">' + escapeHtml(it.vendor) + ' ' + escapeHtml(it.name) + '</div>'; });
     html += '</div>';
@@ -5090,6 +5255,8 @@ const UI = (() => {
         let va = a[sortCol] || '', vb = b[sortCol] || '';
         if (sortCol === 'tdp') { va = parseTdpWatts(va); vb = parseTdpWatts(vb); }
         else if (sortCol === 'bandwidth') { va = parseBandwidthGB(va); vb = parseBandwidthGB(vb); }
+        else if (sortCol === 'power') { va = parseGpuPower(a.fp16, Store.get('powerType') || 'FP16'); vb = parseGpuPower(b.fp16, Store.get('powerType') || 'FP16'); }
+        else if (sortCol === 'vram') { va = parseFloat(a.vram) || 0; vb = parseFloat(b.vram) || 0; }
         else { va = String(va).toLowerCase(); vb = String(vb).toLowerCase(); }
         if (va < vb) return -1 * sortDir;
         if (va > vb) return 1 * sortDir;
@@ -6617,6 +6784,70 @@ const App = (() => {
 
 window.addEventListener('DOMContentLoaded', function () { App.init(); });
 
+</script>
+
+<script>
+// ===== 炫酷UI改造：首屏统计 + 工具栏（不改数据/Supabase逻辑） =====
+(function () {
+  function parsePower(fp16) {
+    var m = String(fp16 || '').match(/FP16[：:]\s*([\d.]+)\s*([TP])/i);
+    if (!m) return 0;
+    return parseFloat(m[1]) * (m[2].toUpperCase() === 'P' ? 1000 : 1);
+  }
+  function updateHero() {
+    try {
+      var data = Store.get('gpuData') || [];
+      if (!data.length) return;
+      var chips = data.filter(function (g) { return (g.class || 'GPU') === 'GPU'; });
+      var vendors = {};
+      data.forEach(function (g) { if (g.vendor) vendors[g.vendor] = 1; });
+      var best = null, bestV = 0;
+      chips.forEach(function (g) { var v = parsePower(g.fp16); if (v > bestV) { bestV = v; best = g; } });
+      document.getElementById('hero-total').textContent = data.length;
+      document.getElementById('hero-chips').textContent = chips.length;
+      document.getElementById('hero-vendors').textContent = Object.keys(vendors).length;
+      if (best) {
+        document.getElementById('hero-maxpower').textContent = bestV >= 1000 ? (bestV / 1000) + 'P' : bestV + 'T';
+        document.getElementById('hero-maxpower-name').textContent = '最高 FP16 · ' + best.vendor + ' ' + best.name;
+      }
+    } catch (e) { /* 统计失败不影响主功能 */ }
+  }
+  var heroSearch = document.getElementById('hero-search');
+  var mainSearch = document.getElementById('search-input');
+  if (heroSearch && mainSearch) {
+    heroSearch.addEventListener('input', function () {
+      mainSearch.value = heroSearch.value;
+      mainSearch.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    mainSearch.addEventListener('input', function () {
+      if (heroSearch.value !== mainSearch.value) heroSearch.value = mainSearch.value;
+    });
+  }
+  document.querySelectorAll('.vendor-cap').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.vendor-cap').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      window.__gpuVendorFilter = btn.dataset.vendor || '';
+      Store.notify();
+    });
+  });
+  document.querySelectorAll('.capsule.sort').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.sortkey;
+      var wasActive = btn.classList.contains('active');
+      document.querySelectorAll('.capsule.sort').forEach(function (b) { b.classList.remove('active'); });
+      if (!wasActive) btn.classList.add('active');
+      if (wasActive && Store.get('sortCol') === key) {
+        Store.set('sortDir', Store.get('sortDir') * -1);
+      } else {
+        Store.set('sortCol', key);
+        Store.set('sortDir', key === 'tdp' ? 1 : -1);
+      }
+    });
+  });
+  updateHero();
+  setInterval(updateHero, 1000);
+})();
 </script>
 </body>
 </html>
